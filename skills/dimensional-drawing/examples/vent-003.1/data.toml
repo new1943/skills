@@ -1,0 +1,112 @@
+# 柜顶排风件 V3.1 尺寸图数据（DWG VENT-003.1）
+# 带 {表达式} 的字段从 cad/model.py 与 cad/interference.json 求值。
+# 未定尺寸只写 [TBD]，不要填“常见值”。
+
+key_figures = [
+  ["L1 × W1 · hole", "350 × 65"],
+  ["joint · 接缝", "燕尾 ×2 + 胶"],
+  ["H1 · transition", "{M.LOFT_H + M.NECK_H:.0f}"],
+  ["O2 · fan offset", "32.5"],
+  ["H5 · below board", "{cl['lowest_point_below_board_underside']:.0f}"],
+  ["A1 · min flow", "{fl['min']['area']:.0f} mm²"],
+  ["max overhang", "{OV:.1f}°"],
+]
+
+variables = [
+  ["L1×W1", "开孔 350×65，挖穿", "用户 *"],
+  ["T1 / T2", "顶板 18 / 背板 18，顶面齐平对接", "用户 *"],
+  ["F1 / F2 / F3", "翻边厚 2.8 / 背侧外伸 8 / 其余外伸 9", "设计"],
+  ["C1", "插入段间隙（单边）0.35；壁 2.2", "设计"],
+  ["E1", "插入段板下伸出 11；套接 10.7", "设计"],
+  ["H1", "过渡 {M.LOFT_H + M.NECK_H:.0f} = S {M.LOFT_H:.0f} + 颈 2（图稿 65）", "设计·改"],
+  ["O2 / G4", "风扇向柜内偏 32.5 / 风扇距背板 5", "设计"],
+  ["X1", "风扇中心 x = ±{M.DUCT_CX}（图稿 ±87.5）", "设计·改"],
+  ["G6 / G7", "风扇净距 58.4 / 两罩中线间隙 1", "CAD 实测"],
+  ["H5", "板下总高 {cl['lowest_point_below_board_underside']:.0f}，空间约 200 余 {cl['headroom_left_of_200']:.0f}", "CAD 实测"],
+  ["A1", "最小通流 {fl['min']['area']:.0f} mm²（顶盖喉部）= 半孔 {fl['min_over_half_hole']*100:.0f}% · Ø116 {fl['min_over_port']*100:.0f}%", "CAD 实测"],
+  ["—", "导流罩最大悬垂 {OV:.1f}°（风扇板朝下）", "CAD 实测"],
+  ["—", "格栅开孔率 {fl['grille_open_ratio_vs_throat']*100:.0f}%（相对喉部）", "CAD 实测"],
+  ["DT1", "燕尾 ×2：颈 {M.DT_NECK:g} / 头 {M.DT_NECK + 2 * M.DT_GROW:.1f} / 长 {M.DT_LEN:g} / 侧面角 {M.DT_FLANK:g}°；y = 21.85、45.85", "设计·新"],
+  ["DT2", "间隙 {M.DT_CLR}（侧/端/底，实测 {R['dovetail']['measured_min_tab_to_L_gap_mm']}）；接缝 {M.SEAM}；槽底 {M.DT_FLOOR:g}；榫厚 {M.Z_FL_TOP - M.Z_TAB_BOT:.1f}", "设计·新"],
+  ["S1", "锁紧 M3：柜内侧长边，罩中心 ±{M.SCREW_DX:.0f}（x = ±19.2 / ±159.2）", "设计·改"],
+  ["P1 / D1", "风扇孔距 105 / 内口 Ø116 / M4 孔 Ø4.3", "假设 [TBD]"],
+]
+
+bom = [
+  ["1", "顶盖 L（燕尾槽）", "1", "PETG"],
+  ["2", "顶盖 R（燕尾榫）", "1", "PETG"],
+  ["3", "导流罩（同一件）", "2", "PETG"],
+  ["4", "TPU 圈 1.5×2", "2", "TPU 95A"],
+  ["5", "蜂窝格栅（可选）", "2", "PETG"],
+  ["6", "M3×8 内六角", "4", "钢"],
+  ["7", "M3×4×5 热熔铜螺母", "4", "黄铜"],
+  ["8", "EVA 条 5×3 背胶", "≈0.9 m", "EVA"],
+  ["9", "CA 胶或 2 液环氧（接缝+燕尾）", "少量", "[TBD] 牌号"],
+  ["10", "风扇螺丝 + 减振垫 2", "8 + 8", "[TBD]"],
+  ["11", "TL-C12C", "2", "自备"],
+]
+
+notes = [
+  "[TBD] 孔四角半径（插入段外角 R1，孔角 R>1 需改）",
+  "[TBD] 孔 350×65 / 板厚 18 用卡尺复核",
+  "[TBD] 风扇孔距 105、内口 Ø116、螺丝规格",
+  "[TBD] EVA 条厚 3 mm 是否可买到；胶水牌号（PETG 用 CA 或 2 液环氧）",
+  "[TBD] 电源线从哪边出、供电方式",
+  "[TBD] 打印机床面（X2D 未确认，按 256 校核）",
+  "燕尾槽顶（翻转打印）= 3.5×(11–14) 小桥接，免支撑；间隙 0.2 需试打校准 [TBD]",
+  "胶合建议：先在平台上顶面朝下把 L/R 胶成一整条，再从上放入",
+  "* = 用户给定；未写 * 的为设计值；单位 mm",
+]
+
+
+[sheet]
+width = 1760
+height = 1700
+aria = "cabinet-top exhaust v3.1 dimensional drawing"
+
+[paths]
+model = "cad/model.py"
+report = "cad/interference.json"
+meshes = "cad/_asm_mesh"
+views = "views.py"
+out = "out"
+html_name = "cabinet-top-vent-v3.1-dimdraw.html"
+mesh_names = [
+  "cap_L", "cap_R", "duct_L", "duct_R", "ring_L", "ring_R",
+  "grille_L", "grille_R", "eva_loop", "fan_L", "fan_R", "board", "back_panel",
+]
+
+[meta]
+title_zh = "柜顶排风件 v3.1"
+title_en = "Cabinet-top exhaust adapter · dimensional drawing"
+html_title = "柜顶排风件 v3.1 · Dimensional Drawing · VENT-003.1"
+dwg_no = "VENT-003.1"
+rev = "V3.1"
+date = "2026-11-17"
+rev_line = "V3.1 · 2026-11-17"
+sheets = "1"
+units = "mm · 3rd angle"
+scale = "见各视图"
+source = "model.py（build123d）· 用户尺寸 · 风扇官方 120×120×25"
+description = "350×65 开孔（长边与背板内面齐平，顶板/背板齐平对接）。顶盖左右对半（中线 2 个燕尾 + 胶合，接缝 0.2，翻边总长 368），两只相同导流罩从柜内上套（TPU 圈 + 每只 2×M3 锁热熔铜螺母，柜内侧），各接一只利民 TL-C12C，向柜内偏 32.5。PETG / TPU 95A。不往柜体打螺丝。"
+footer_left = "<b>2026-11-17</b> | 柜顶排风件 v3.1 · 打印件参考图 · 勿按屏幕量取"
+footer_right = "VENT-003.1 · CAP L/R + DUCT ×2 | 1"
+chrome_window = [1800, 2070]
+
+[layout.variables]
+title = "VARIABLES · 变量表"
+x = 30
+y = 1335
+col_widths = [92, 390, 82]
+
+[layout.bom]
+title = "PARTS LIST · BOM"
+x = 640
+y = 1335
+col_widths = [30, 200, 70, 78]
+
+[layout.notes]
+title = "NOTES · 待确认 [TBD]"
+x = 1080
+y = 1335
+width = 650

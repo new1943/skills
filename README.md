@@ -4,10 +4,11 @@
 
 ## 目录
 
-| Skill | 说明 | 文件 |
+| Skill | 说明 | 入口 |
 |---|---|---|
-| `design-to-print` | 实体设计到 3D 打印全流程：工具安装、分步门禁、通用 FDM/PETG 设计经验与外部修改终审清单 | [`skills/design-to-print/SKILL.md`](skills/design-to-print/SKILL.md) |
+| `design-to-print` | 实体设计到 3D 打印全流程：环境安装、分步门禁、通用 FDM/PETG 设计经验与外部修改终审清单 | [`skills/design-to-print/SKILL.md`](skills/design-to-print/SKILL.md) |
+| `dimensional-drawing` | Apple 风格工程尺寸图（第三角、mm、中文、变量表、BOM）：含可运行 Python 渲染模板、Arimo 字体与完整范例 | [`skills/dimensional-drawing/SKILL.md`](skills/dimensional-drawing/SKILL.md) |
 
 ## 使用方式
 
-直接复制对应子目录（如 `skills/design-to-print/`）到你的 Agent Skills 目录，或使用支持 Agent Skills 规范的工具按仓库地址安装。
+复制对应子目录（如 `skills/design-to-print/` 或 `skills/dimensional-drawing/`）到你的 Agent Skills 目录，或使用支持 Agent Skills 规范的工具按仓库地址安装。

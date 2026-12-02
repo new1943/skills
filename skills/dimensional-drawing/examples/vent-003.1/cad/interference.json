@@ -1,0 +1,974 @@
+{
+ "parts": {
+  "cap_L": {
+   "file": "top_cap_L_175x65_fl2.8_dovetail-slot",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 53542.3,
+   "mass_g": 68.0,
+   "material": "PETG",
+   "qty": 1,
+   "size": [
+    183.9,
+    82.0,
+    32.8
+   ]
+  },
+  "cap_R": {
+   "file": "top_cap_R_175x65_fl2.8_dovetail-tab",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 53827.1,
+   "mass_g": 68.4,
+   "material": "PETG",
+   "qty": 1,
+   "size": [
+    187.4,
+    82.0,
+    32.8
+   ]
+  },
+  "duct": {
+   "file": "duct_C12C_h86_offset32.5_x2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 155812.7,
+   "mass_g": 197.9,
+   "material": "PETG",
+   "qty": 2,
+   "size": [
+    177.4,
+    124.2,
+    102.7
+   ]
+  },
+  "ring": {
+   "file": "seal_ring_TPU_171x62_1.5x2_x2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 1396.3,
+   "mass_g": 1.7,
+   "material": "TPU 95A",
+   "qty": 2,
+   "size": [
+    173.1,
+    63.8,
+    2.0
+   ]
+  },
+  "grille": {
+   "file": "grille_honeycomb_166x57_t2.4_x2",
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 6428.7,
+   "mass_g": 8.2,
+   "material": "PETG",
+   "qty": 2,
+   "size": [
+    166.1,
+    57.4,
+    6.0
+   ]
+  },
+  "eva_loop": {
+   "valid": true,
+   "solids": 1,
+   "volume_mm3": 6405.0
+  }
+ },
+ "interference": {
+  "cap_L x ring_L": {
+   "volume_mm3": 369.43,
+   "intended": true,
+   "note": "TPU 圈径向压缩 0.4（设计）"
+  },
+  "cap_L x grille_L": {
+   "volume_mm3": 6.48,
+   "intended": true,
+   "note": "格栅摩擦凸点 0.1 过盈（设计）"
+  },
+  "cap_R x ring_R": {
+   "volume_mm3": 369.43,
+   "intended": true,
+   "note": "TPU 圈径向压缩 0.4（设计）"
+  },
+  "cap_R x grille_R": {
+   "volume_mm3": 6.48,
+   "intended": true,
+   "note": "格栅摩擦凸点 0.1 过盈（设计）"
+  }
+ },
+ "selftest": {
+  "fan_L 向背板移 6 mm": {
+   "volume_mm3": 3000.0,
+   "expected": 3000,
+   "detected": true
+  },
+  "duct_L 向中线移 2 mm": {
+   "volume_mm3": 1247.7,
+   "detected": true
+  },
+  "duct_L 向背板移 1.5 mm": {
+   "volume_mm3": 7080.7,
+   "detected": true
+  },
+  "cap_L 向右移 0.5 mm（接缝 0.2 → 压入 0.3）": {
+   "volume_mm3": 68.29,
+   "detected": true
+  },
+  "燕尾公头故意放大 0.5 mm": {
+   "volume_mm3": 54.0,
+   "detected": true
+  }
+ },
+ "clearance": {
+  "duct_to_back_panel": 0.8,
+  "duct_L_to_duct_R_centerline": 1.0,
+  "fan_to_back_panel": 5.0,
+  "fan_L_to_fan_R": 58.4,
+  "cap_L_to_cap_R_(KD approx)": 0.2,
+  "cap_insert_to_hole_back_edge(y=0)": 0.35,
+  "cap_ext_to_duct_sleeve_(KD approx)": 0.0,
+  "duct_socket_top_to_board_underside": 0.3,
+  "back_flange_edge_to_back_panel_outer_face": 10.0,
+  "lowest_point_below_board_underside": 130.0,
+  "duct_bottom_below_board_underside": 103.0,
+  "headroom_left_of_200": 70.0
+ },
+ "flow": {
+  "half_hole_175x65": 11375.0,
+  "fan_port_116": 10568.0,
+  "min": {
+   "z": -25.5,
+   "area": 9459.0,
+   "where": "顶盖"
+  },
+  "min_over_half_hole": 0.832,
+  "min_over_port": 0.895,
+  "duct_min": {
+   "z": -31.1,
+   "area": 9524.0,
+   "where": "导流罩"
+  },
+  "cap_rows": [
+   {
+    "z": 3.0,
+    "area": 9523.0,
+    "where": "顶盖"
+   },
+   {
+    "z": -5.0,
+    "area": 9523.0,
+    "where": "顶盖"
+   },
+   {
+    "z": -12.0,
+    "area": 9523.0,
+    "where": "顶盖"
+   },
+   {
+    "z": -20.0,
+    "area": 9479.0,
+    "where": "顶盖"
+   },
+   {
+    "z": -25.5,
+    "area": 9459.0,
+    "where": "顶盖"
+   },
+   {
+    "z": -28.0,
+    "area": 9459.0,
+    "where": "顶盖"
+   }
+  ],
+  "duct_rows": [
+   {
+    "z": -31.1,
+    "area": 9524.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -34.1,
+    "area": 9590.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -37.1,
+    "area": 9769.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -40.1,
+    "area": 10013.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -43.1,
+    "area": 10254.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -46.1,
+    "area": 10513.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -49.1,
+    "area": 10810.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -52.1,
+    "area": 11104.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -55.1,
+    "area": 11357.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -58.1,
+    "area": 11565.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -61.1,
+    "area": 11733.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -64.1,
+    "area": 11866.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -67.1,
+    "area": 11964.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -70.1,
+    "area": 12026.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -73.1,
+    "area": 12052.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -76.1,
+    "area": 12044.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -79.1,
+    "area": 12003.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -82.1,
+    "area": 11930.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -85.1,
+    "area": 11831.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -88.1,
+    "area": 11710.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -91.1,
+    "area": 11583.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -94.1,
+    "area": 11469.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -97.1,
+    "area": 11384.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -100.1,
+    "area": 11315.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -103.1,
+    "area": 11232.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -106.1,
+    "area": 11046.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -109.1,
+    "area": 10843.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -112.1,
+    "area": 10659.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -115.1,
+    "area": 10596.0,
+    "where": "导流罩"
+   },
+   {
+    "z": -118.1,
+    "area": 10596.0,
+    "where": "导流罩"
+   }
+  ],
+  "grille_open_ratio_vs_throat": 0.802
+ },
+ "print": {
+  "cap_L": {
+   "footprint_x_y_h": [
+    183.9,
+    82.0,
+    32.8
+   ],
+   "over_220": false,
+   "over_256": false,
+   "overhang": {
+    "all_above_bed": {
+     "max_deg": 90.0,
+     "at": [
+      90.8,
+      8.8,
+      1.8
+     ],
+     "area_over_45_mm2": 145.7
+    }
+   },
+   "orientation": "法兰朝下（顶面贴床）",
+   "steep_face_groups": [
+    {
+     "print_z": 1.8,
+     "area_mm2": 85.8,
+     "x": [
+      88.4,
+      91.9
+     ],
+     "y": [
+      -19.8,
+      18.1
+     ],
+     "max_deg": 90.0
+    },
+    {
+     "print_z": 6.0,
+     "area_mm2": 30.0,
+     "x": [
+      -80.4,
+      86.1
+     ],
+     "y": [
+      -5.8,
+      4.2
+     ],
+     "max_deg": 90.0
+    },
+    {
+     "print_z": 30.8,
+     "area_mm2": 3.0,
+     "x": [
+      -68.5,
+      74.2
+     ],
+     "y": [
+      -31.6,
+      -26.6
+     ],
+     "max_deg": 49.3
+    },
+    {
+     "print_z": 30.9,
+     "area_mm2": 3.0,
+     "x": [
+      -68.4,
+      74.1
+     ],
+     "y": [
+      -31.6,
+      -26.6
+     ],
+     "max_deg": 53.6
+    },
+    {
+     "print_z": 31.0,
+     "area_mm2": 3.0,
+     "x": [
+      -68.3,
+      74.0
+     ],
+     "y": [
+      -31.6,
+      -26.6
+     ],
+     "max_deg": 57.9
+    },
+    {
+     "print_z": 31.1,
+     "area_mm2": 6.0,
+     "x": [
+      -68.2,
+      73.8
+     ],
+     "y": [
+      -31.6,
+      -26.6
+     ],
+     "max_deg": 66.4
+    },
+    {
+     "print_z": 31.2,
+     "area_mm2": 6.0,
+     "x": [
+      -67.9,
+      73.6
+     ],
+     "y": [
+      -31.6,
+      -26.6
+     ],
+     "max_deg": 75.0
+    },
+    {
+     "print_z": 31.3,
+     "area_mm2": 9.0,
+     "x": [
+      -67.6,
+      73.3
+     ],
+     "y": [
+      -31.6,
+      -26.6
+     ],
+     "max_deg": 87.9
+    }
+   ],
+   "flat_down_faces_mm2": 122.0,
+   "flat_down_largest_z": [
+    1.8,
+    6.0,
+    31.3
+   ]
+  },
+  "cap_R": {
+   "footprint_x_y_h": [
+    187.4,
+    82.0,
+    32.8
+   ],
+   "over_220": false,
+   "over_256": false,
+   "overhang": {
+    "all_above_bed": {
+     "max_deg": 90.0,
+     "at": [
+      81.7,
+      0.8,
+      6.0
+     ],
+     "area_over_45_mm2": 59.9
+    }
+   },
+   "orientation": "法兰朝下（顶面贴床）",
+   "steep_face_groups": [
+    {
+     "print_z": 6.0,
+     "area_mm2": 30.0,
+     "x": [
+      -84.3,
+      82.2
+     ],
+     "y": [
+      -5.8,
+      4.2
+     ],
+     "max_deg": 90.0
+    },
+    {
+     "print_z": 30.8,
+     "area_mm2": 3.0,
+     "x": [
+      -72.5,
+      70.3
+     ],
+     "y": [
+      -31.6,
+      -26.6
+     ],
+     "max_deg": 49.3
+    },
+    {
+     "print_z": 30.9,
+     "area_mm2": 3.0,
+     "x": [
+      -72.3,
+      70.1
+     ],
+     "y": [
+      -31.6,
+      -26.6
+     ],
+     "max_deg": 53.6
+    },
+    {
+     "print_z": 31.0,
+     "area_mm2": 3.0,
+     "x": [
+      -72.2,
+      70.0
+     ],
+     "y": [
+      -31.6,
+      -26.6
+     ],
+     "max_deg": 57.9
+    },
+    {
+     "print_z": 31.1,
+     "area_mm2": 6.0,
+     "x": [
+      -72.1,
+      69.9
+     ],
+     "y": [
+      -31.6,
+      -26.6
+     ],
+     "max_deg": 66.4
+    },
+    {
+     "print_z": 31.2,
+     "area_mm2": 6.0,
+     "x": [
+      -71.8,
+      69.6
+     ],
+     "y": [
+      -31.6,
+      -26.6
+     ],
+     "max_deg": 75.0
+    },
+    {
+     "print_z": 31.3,
+     "area_mm2": 9.0,
+     "x": [
+      -71.5,
+      69.3
+     ],
+     "y": [
+      -31.6,
+      -26.6
+     ],
+     "max_deg": 87.9
+    }
+   ],
+   "flat_down_faces_mm2": 36.0,
+   "flat_down_largest_z": [
+    6.0,
+    31.3
+   ]
+  },
+  "duct": {
+   "footprint_x_y_h": [
+    177.4,
+    124.2,
+    102.7
+   ],
+   "over_220": false,
+   "over_256": false,
+   "overhang": {
+    "loft_all": {
+     "max_deg": 43.86,
+     "at": [
+      -5.1,
+      112.4,
+      -93.5
+     ],
+     "area_over_45_mm2": 0.0
+    },
+    "loft_interior_side_wall": {
+     "max_deg": 43.86,
+     "at": [
+      -5.1,
+      112.4,
+      -93.5
+     ],
+     "area_over_45_mm2": 0.0
+    },
+    "loft_x_walls": {
+     "max_deg": 41.89,
+     "at": [
+      74.3,
+      71.6,
+      -51.0
+     ],
+     "area_over_45_mm2": 0.0
+    },
+    "loft_back_wall": {
+     "max_deg": 39.92,
+     "at": [
+      -70.4,
+      11.8,
+      -70.5
+     ],
+     "area_over_45_mm2": 0.0
+    },
+    "screw_boss_chamfer": {
+     "max_deg": 45.0,
+     "at": [
+      68.0,
+      70.6,
+      -31.3
+     ],
+     "area_over_45_mm2": 0.0
+    },
+    "sleeve_TPU_groove_ledge_0.85": {
+     "max_deg": 90.0,
+     "at": [
+      -85.7,
+      2.8,
+      -19.8
+     ],
+     "area_over_45_mm2": 397.4
+    },
+    "M3_holes_(horizontal, bridging normal)": {
+     "max_deg": 87.86,
+     "at": [
+      70.1,
+      71.1,
+      -22.4
+     ],
+     "area_over_45_mm2": 46.1
+    }
+   },
+   "orientation": "风扇板朝下"
+  },
+  "ring": {
+   "footprint_x_y_h": [
+    173.1,
+    63.8,
+    2.0
+   ],
+   "over_220": false,
+   "over_256": false,
+   "overhang": {
+    "all_above_bed": {
+     "max_deg": -0.0,
+     "at": [
+      -86.6,
+      -9.9,
+      0.7
+     ],
+     "area_over_45_mm2": 0.0
+    }
+   },
+   "orientation": "平放"
+  },
+  "grille": {
+   "footprint_x_y_h": [
+    166.1,
+    57.4,
+    6.0
+   ],
+   "over_220": false,
+   "over_256": false,
+   "overhang": {
+    "all_above_bed": {
+     "max_deg": 90.0,
+     "at": [
+      -56.0,
+      28.5,
+      0.8
+     ],
+     "area_over_45_mm2": 7.2
+    }
+   },
+   "orientation": "顶面朝下"
+  }
+ },
+ "wall": {
+  "min": {
+   "z": -111.0,
+   "min_wall": 2.0
+  },
+  "rows": [
+   {
+    "z": -35.0,
+    "min_wall": 3.86
+   },
+   {
+    "z": -37.0,
+    "min_wall": 3.33
+   },
+   {
+    "z": -39.0,
+    "min_wall": 2.79
+   },
+   {
+    "z": -41.0,
+    "min_wall": 2.34
+   },
+   {
+    "z": -43.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -45.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -47.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -49.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -51.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -53.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -55.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -57.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -59.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -61.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -63.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -65.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -67.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -69.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -71.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -73.0,
+    "min_wall": 2.25
+   },
+   {
+    "z": -75.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -77.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -79.0,
+    "min_wall": 2.24
+   },
+   {
+    "z": -81.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -83.0,
+    "min_wall": 2.23
+   },
+   {
+    "z": -85.0,
+    "min_wall": 2.23
+   },
+   {
+    "z": -87.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -89.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -91.0,
+    "min_wall": 2.21
+   },
+   {
+    "z": -93.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -95.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -97.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -99.0,
+    "min_wall": 2.2
+   },
+   {
+    "z": -101.0,
+    "min_wall": 2.15
+   },
+   {
+    "z": -103.0,
+    "min_wall": 2.1
+   },
+   {
+    "z": -105.0,
+    "min_wall": 2.06
+   },
+   {
+    "z": -107.0,
+    "min_wall": 2.03
+   },
+   {
+    "z": -109.0,
+    "min_wall": 2.01
+   },
+   {
+    "z": -111.0,
+    "min_wall": 2.0
+   },
+   {
+    "z": -113.0,
+    "min_wall": 2.0
+   },
+   {
+    "z": -115.0,
+    "min_wall": 2.0
+   }
+  ]
+ },
+ "symmetry": {
+  "duct": {
+   "xor_mm3": 0.01,
+   "one_file_both_sides": true
+  },
+  "ring": {
+   "xor_mm3": 0.0,
+   "one_file_both_sides": true
+  },
+  "grille": {
+   "xor_mm3": 0.0,
+   "one_file_both_sides": true
+  },
+  "duct_R_vs_mirror_duct_L_xor_mm3": 0.02
+ },
+ "interference_pairs_checked": 78,
+ "interference_unintended_total_mm3": 0,
+ "dovetail_oversize_sweep_mm3": {
+  "+0.0": 0.0,
+  "+0.15": 0.0,
+  "+0.25": 8.31,
+  "+0.5": 53.99
+ },
+ "dovetail_oversize_sweep_note": "间隙 0.2：放大 0 / 0.15 应为 0，0.25 起应能抓到，0.5 必须抓到",
+ "dovetail_insertion_sweep_mm3": {
+  "4.00": 0.0,
+  "3.75": 0.0,
+  "3.50": 0.0,
+  "3.25": 0.0,
+  "3.00": 0.0,
+  "2.75": 0.0,
+  "2.50": 0.0,
+  "2.25": 0.0,
+  "2.00": 0.0,
+  "1.75": 0.0,
+  "1.50": 0.0,
+  "1.25": 0.0,
+  "1.00": 0.0,
+  "0.75": 0.0,
+  "0.50": 0.0,
+  "0.25": 0.0,
+  "0.00": 0.0
+ },
+ "dovetail_insertion_ok": true,
+ "dovetail": {
+  "n": 2,
+  "y_centres": [
+   21.85,
+   45.85
+  ],
+  "neck_w": 10.0,
+  "tab_len": 3.5,
+  "flank_angle_to_joint_plane_deg": 65.0,
+  "flank_angle_to_pull_axis_deg": 25.0,
+  "head_w_tab": 13.26,
+  "slot_mouth_w_at_seam": 10.72,
+  "slot_head_w": 13.89,
+  "tab_thickness": 1.6,
+  "slot_depth": 1.8,
+  "floor_thickness": 1.0,
+  "design_clearance_per_side": 0.2,
+  "seam_gap": 0.2,
+  "measured_min_flank_gap_mm": 0.2,
+  "measured_min_tip_gap_mm": 0.2,
+  "measured_min_tab_to_L_gap_mm": 0.2,
+  "measured_flank_gap_range": [
+   0.2,
+   0.287
+  ],
+  "wall_left_between_slot_end_and_throat_mm": 2.35,
+  "measured_tab_bottom_to_floor_mm": 0.2,
+  "tab_top_flush_with_flange_top": true
+ },
+ "tightest_clearances_mm": {
+  "duct_to_back_panel": 0.8,
+  "duct_to_duct_centerline": 1.0,
+  "fan_to_back_panel": 5.0,
+  "fan_to_fan": 58.4,
+  "cap_L_to_cap_R_seam_end_faces": 0.2,
+  "dovetail_flank_tip_floor_gap": 0.2,
+  "insert_to_hole_edge": 0.35,
+  "insert_to_sleeve_radial": 0.25,
+  "insert_end_on_duct_stop_lip": "0（设计接触面，体积 0）",
+  "duct_sleeve_top_to_board_underside": 0.3,
+  "back_flange_edge_to_back_panel_outer_face": 10.0
+ },
+ "notes": [
+  "v3.1：中线搭接 → 双燕尾 + 胶合；去掉泡棉；其余同 v3",
+  "v3：350×65 孔，顶板与背板齐平对接；背侧翻边落在背板 18 mm 端面上",
+  "manifold3d 网格布尔做全部两两干涉（含柜体、两风扇、EVA、泡棉），阈值 0.02 mm³",
+  "开发中检查器抓到过左插入段与右下舌 0.01 mm 重叠（约 0.36 mm³），已修正"
+ ]
+}
